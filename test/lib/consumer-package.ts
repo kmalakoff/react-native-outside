@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { x } from 'tar';
+import { extractSync } from 'tar';
 
 export function installPackedPackage(source: string, destination: string, archiveDirectory: string): void {
   const npmCli = process.env.npm_execpath;
@@ -15,5 +15,5 @@ export function installPackedPackage(source: string, destination: string, archiv
   const filename = entries[0].filename;
   if (basename(filename) !== filename) throw new Error('Invalid packed package filename.');
   mkdirSync(destination, { recursive: true });
-  x({ file: join(archiveDirectory, filename), cwd: destination, strip: 1, sync: true });
+  extractSync({ file: join(archiveDirectory, filename), cwd: destination, strip: 1 });
 }
