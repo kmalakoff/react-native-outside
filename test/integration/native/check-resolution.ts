@@ -1,16 +1,19 @@
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { parseArgs } from 'node:util';
+import getopts from 'getopts-compat';
 import semver from 'semver';
 
 type PackageRecord = { name: string; repository: string; sha: string; version: string; tarball: string; sha256: string };
 type Manifest = { packages: PackageRecord[] };
 type PackageJson = { name: string; version: string; peerDependencies?: Record<string, string> };
 
-const { values } = parseArgs({ options: { fixture: { type: 'string' }, profile: { type: 'string' }, manifest: { type: 'string' } } });
-const fixture = resolve(values.fixture ?? '');
-const profile = values.profile ?? 'current';
-const manifestPath = resolve(values.manifest ?? '.tmp/native/candidate-manifest.json');
+const values = getopts(process.argv.slice(2), {
+  string: ['fixture', 'profile', 'manifest'],
+  default: { fixture: '', profile: 'current', manifest: '.tmp/native/candidate-manifest.json' },
+});
+const fixture = resolve(values.fixture);
+const profile = values.profile;
+const manifestPath = resolve(values.manifest);
 if (profile !== 'current' && profile !== 'minimum') throw new Error(`Unknown native profile: ${profile}`);
 if (!fixture || !existsSync(fixture)) throw new Error(`Fixture does not exist: ${fixture}`);
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest;

@@ -2,19 +2,15 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, relative, resolve, sep } from 'node:path';
-import { parseArgs } from 'node:util';
 import { build } from 'esbuild';
 import { safeRmSync } from 'fs-remove-compat';
+import getopts from 'getopts-compat';
 
-const { values } = parseArgs({
-  options: {
-    profile: { type: 'string' },
-    fixture: { type: 'string' },
-    manifest: { type: 'string' },
-    packages: { type: 'string' },
-  },
+const values = getopts(process.argv.slice(2), {
+  string: ['profile', 'fixture', 'manifest', 'packages'],
+  default: { profile: 'current', manifest: '.tmp/native/candidate-manifest.json', packages: '.tmp/native/packages' },
 });
-const profile = values.profile ?? 'current';
+const profile = values.profile;
 const repository = resolve(process.cwd());
 if (profile !== 'current' && profile !== 'minimum') {
   throw new Error(`Unknown native profile: ${profile}`);
@@ -22,12 +18,12 @@ if (profile !== 'current' && profile !== 'minimum') {
 
 const fixtureRoot = resolve(repository, '.tmp/native/fixtures');
 const expectedFixture = join(fixtureRoot, profile);
-const fixture = resolve(values.fixture ?? expectedFixture);
+const fixture = resolve(values.fixture || expectedFixture);
 if (resolve(fixture, '..') !== fixtureRoot) {
   throw new Error(`Fixture must be a direct child of the scratch directory ${fixtureRoot}`);
 }
-const manifestPath = resolve(values.manifest ?? '.tmp/native/candidate-manifest.json');
-const packageDirectory = resolve(values.packages ?? '.tmp/native/packages');
+const manifestPath = resolve(values.manifest);
+const packageDirectory = resolve(values.packages);
 
 function run(command: string, args: string[], cwd: string): string {
   const result = spawnSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
