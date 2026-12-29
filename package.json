@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@types/mocha": "*",
-    "@types/node": "*",
+    "@types/node": "^16",
     "@types/react": "*",
     "@types/react-dom": "*",
     "@types/semver": "^7.8.0",
@@ -56,6 +56,7 @@
     "assert": "^2.1.0",
     "esbuild": "^0.28.2",
     "fs-remove-compat": "^1.0.0",
+    "getopts-compat": "^2.2.6",
     "node-version-use": "*",
     "react": "*",
     "react-dom": "*",

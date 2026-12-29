@@ -2,26 +2,20 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { parseArgs } from 'node:util';
+import getopts from 'getopts-compat';
 
-const { values } = parseArgs({
-  options: {
-    platform: { type: 'string' },
-    fixture: { type: 'string' },
-    flow: { type: 'string' },
-    'android-gradle-java-home': { type: 'string' },
-    'skip-build': { type: 'boolean' },
-    'skip-maestro': { type: 'boolean' },
-    'legacy-ios-xcode-compat': { type: 'boolean' },
-  },
+const values = getopts(process.argv.slice(2), {
+  string: ['platform', 'fixture', 'flow', 'android-gradle-java-home'],
+  boolean: ['skip-build', 'skip-maestro', 'legacy-ios-xcode-compat'],
+  default: { 'android-gradle-java-home': '' },
 });
 const platform = values.platform;
 if (!values.fixture) throw new Error('Pass --fixture');
 const fixture = resolve(values.fixture);
 if (!existsSync(join(fixture, 'package.json'))) throw new Error(`Fixture does not exist: ${fixture}`);
-const flow = resolve(values.flow ?? join(fixture, '.native/native-outside.yaml'));
+const flow = resolve(values.flow || join(fixture, '.native/native-outside.yaml'));
 const simulator = process.env.SIMULATOR_UDID;
-const androidGradleJavaHome = values['android-gradle-java-home']?.trim();
+const androidGradleJavaHome = values['android-gradle-java-home'].trim() || undefined;
 
 function run(command: string, args: string[], cwd: string, env = process.env): void {
   const result = spawnSync(command, args, { cwd, env, stdio: 'inherit' });

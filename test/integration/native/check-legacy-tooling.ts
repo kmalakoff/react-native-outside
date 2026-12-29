@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { parseArgs } from 'node:util';
+import getopts from 'getopts-compat';
 
-const { values } = parseArgs({ options: { fixture: { type: 'string' } } });
-const fixture = resolve(values.fixture ?? '');
+const values = getopts(process.argv.slice(2), { string: ['fixture'], default: { fixture: '' } });
+const fixture = resolve(values.fixture);
 
 function version(name: string): string {
   const path = join(fixture, 'node_modules', name, 'package.json');

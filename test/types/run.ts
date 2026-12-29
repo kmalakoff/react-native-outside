@@ -2,13 +2,11 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
 import { safeRmSync } from 'fs-remove-compat';
+import getopts from 'getopts-compat';
 import { installPackedPackage } from '../lib/consumer-package.ts';
 
-const {
-  values: { generated = false },
-} = parseArgs({ options: { generated: { type: 'boolean' } } });
+const { generated } = getopts(process.argv.slice(2), { boolean: ['generated'], default: { generated: false } });
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const npmCli = process.env.npm_execpath;
