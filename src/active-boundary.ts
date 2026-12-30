@@ -3,8 +3,8 @@ import { Children, cloneElement, createElement, Fragment, useState } from 'react
 import type { View } from 'react-native';
 import { useEvent } from 'react-native-event';
 import { BoundaryProvider, useBoundary, useRef as useBoundaryRef } from 'react-ref-boundary';
-import { getElementRef, useComposedRefs } from './lib/composeRefs.ts';
-import { containsTarget } from './lib/nativeTarget.ts';
+import { getElementRef, useComposedRefs } from './lib/compose-refs.ts';
+import { containsTarget } from './lib/native-target.ts';
 import type { ActiveBoundaryProps, ActiveChildProps } from './types.ts';
 
 interface ComponentProps {

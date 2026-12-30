@@ -1,8 +1,8 @@
 import { Children, cloneElement, type ElementRef, Fragment, useRef, useState } from 'react';
 import type { View } from 'react-native';
 import { useEvent } from 'react-native-event';
-import { getElementRef, useComposedRefs } from './lib/composeRefs.ts';
-import { containsTarget } from './lib/nativeTarget.ts';
+import { getElementRef, useComposedRefs } from './lib/compose-refs.ts';
+import { containsTarget } from './lib/native-target.ts';
 import type { ActiveChildProps, ActiveProps } from './types.ts';
 
 export default function Active({ children }: ActiveProps) {

@@ -6,7 +6,7 @@ import React, { Fragment } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { EventProvider, useEvent } from 'react-native-event';
 import { Active, ActiveBoundary, type ActiveBoundaryProps, type ActiveInjectedProps, type ActiveProps } from 'react-native-outside';
-import { containsTarget } from '../../src/lib/nativeTarget.ts';
+import { containsTarget } from '../../src/lib/native-target.ts';
 import { act, type MountedRoot, mount } from '../lib/react-dom.tsx';
 
 type ViewRef = ComponentRef<typeof View>;

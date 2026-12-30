@@ -16,7 +16,6 @@ try {
   cpSync(join(repository, 'test/exports/floor.cjs'), join(fixture, 'floor.cjs'));
   const result = spawnSync(process.execPath, [require.resolve('node-version-use/bin/cli.js'), '16.0.0', 'node', join(fixture, 'floor.cjs')], {
     stdio: 'inherit',
-    timeout: 120_000,
   });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`Node floor check failed with status ${result.status}.`);

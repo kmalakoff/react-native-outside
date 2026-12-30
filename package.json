@@ -41,7 +41,7 @@
     "test:browser": "tsds test:browser --config wtr.minimum.config.mjs test/exports/import.test.ts test/exports/import.test.mjs test/unit/native-web.test.tsx && tsds test:browser --config wtr.config.mjs test/exports/import.test.ts test/exports/import.test.mjs test/unit/native-web.test.tsx",
     "test:browser:checkpoints": "tsds test:browser --config wtr.react17.config.mjs test/exports/import.test.ts test/exports/import.test.mjs test/unit/native-web.test.tsx && tsds test:browser --config wtr.react18.config.mjs test/exports/import.test.ts test/exports/import.test.mjs test/unit/native-web.test.tsx",
     "test:engines": "npm run build && node test/lib/test-floor.ts",
-    "test:node": "tsds test:node --no-timeouts test/unit/lib/nativeTarget.test.ts test/exports/require.test.cjs",
+    "test:node": "tsds test:node --no-timeouts test/unit/lib/native-target.test.ts test/exports/require.test.cjs",
     "test:types": "npm run build && node test/types/run.ts",
     "test:types:generated": "npm run build && node test/types/run.ts --generated",
     "version": "tsds version"

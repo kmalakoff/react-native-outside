@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { containsTarget } from '../../../src/lib/nativeTarget.ts';
+import { containsTarget } from '../../../src/lib/native-target.ts';
 
 describe('native target containment', () => {
   it('checks legacy native tag trees and rejects unrelated values', () => {
